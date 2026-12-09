@@ -13,5 +13,15 @@ resource "azurerm_frontdoor_custom_https_configuration" "frontdoor_custom_https_
       certificate_source                         = custom_https_configuration.value.certificate_source
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

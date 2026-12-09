@@ -10,6 +10,11 @@ Optional:
         - azure_key_vault_certificate_secret_version (optional)
         - azure_key_vault_certificate_vault_id (optional)
         - certificate_source (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +25,12 @@ EOT
       azure_key_vault_certificate_secret_version = optional(string)
       azure_key_vault_certificate_vault_id       = optional(string)
       certificate_source                         = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
